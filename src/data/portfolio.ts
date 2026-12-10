@@ -62,6 +62,17 @@ export const BEYOND_PIXELS = [
   },
 ];
 
+export interface AudioLoop {
+  id: string;
+  label: string;
+  src: string;
+}
+
+export const FUN_LOOPS: AudioLoop[] = [
+  { id: "loop-01", label: "Loop 01", src: "/audio/loop-01.wav" },
+  { id: "loop-02", label: "Loop 02", src: "/audio/loop-02.wav" },
+];
+
 export const SOCIAL_LINKS = [
   {
     name: "X",
