@@ -77,6 +77,22 @@ export default function CrtMonitor({
                 className="w-full h-full object-contain cursor-pointer"
               />
             </AnimatePresence>
+
+            {/* Monitor OSD */}
+            <div className="absolute top-3 right-3 md:top-4 md:right-5 z-20 pointer-events-none opacity-85 mix-blend-screen text-right">
+              <span className="block font-mono text-[11px] md:text-[15px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
+                CH {activeVideo.index}
+              </span>
+              <span className="block font-mono text-[9px] md:text-[11px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] mt-0.5">
+                VOL {isMuted ? "MUTE" : "ON"}
+              </span>
+            </div>
+
+            <div className="absolute bottom-3 left-3 md:bottom-4 md:left-5 z-20 pointer-events-none opacity-85 mix-blend-screen">
+              <span className="font-mono text-[9px] md:text-[11px] uppercase tracking-widest text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
+                {isPlaying ? "► RUNNING" : "❚❚ PAUSED"}
+              </span>
+            </div>
           </div>
         </div>
 
