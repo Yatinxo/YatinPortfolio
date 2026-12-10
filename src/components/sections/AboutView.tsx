@@ -6,7 +6,7 @@ const DISCIPLINE_TAGS = ["A", "B", "C"];
 
 export default function AboutView() {
   return (
-    <div className="max-w-[1440px] mx-auto w-full h-full px-5 md:px-10 py-5 md:py-8 flex flex-col justify-between gap-6 min-h-0">
+    <div className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-8 pb-10 lg:pb-8 flex flex-col justify-between gap-7 lg:gap-6 min-h-0">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -15,15 +15,15 @@ export default function AboutView() {
         className="border-b border-[#111111]/10 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0"
       >
         <div>
-          <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E6E6A]">
+          <span className="text-[11px] lg:text-[10px] uppercase tracking-[0.22em] text-[#6E6E6A]">
             Biography &amp; Creative Philosophy
           </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1.5 flex flex-wrap items-baseline gap-x-3.5">
+          <h2 className="text-[1.9rem] sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1.5 flex flex-wrap items-baseline gap-x-3.5">
             <span>About</span>
             <RoseText text="Yatin Thakur" className="text-[0.92em]" />
           </h2>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+        <div className="flex flex-wrap items-center gap-2.5 text-[11px] uppercase tracking-[0.16em] text-[#6E6E6A]">
           <span>Verified Editor</span>
           <span>·</span>
           <span>Chandigarh</span>
@@ -33,7 +33,7 @@ export default function AboutView() {
       </motion.div>
 
       {/* Main Content Grid */}
-      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+      <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Philosophy & Bio */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -41,11 +41,11 @@ export default function AboutView() {
           transition={{ duration: 0.45, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 flex flex-col gap-5"
         >
-          <p className="text-xl md:text-3xl font-normal tracking-[-0.02em] leading-[1.25] text-[#111111]">
+          <p className="text-[1.35rem] md:text-3xl font-normal tracking-[-0.02em] leading-[1.3] text-[#111111]">
             Transforming complex ideas into intuitive, rhythmic visual experiences.
           </p>
 
-          <p className="text-sm md:text-[15px] leading-relaxed text-[#4A4A47] max-w-xl">
+          <p className="text-[14.5px] md:text-[15px] leading-[1.65] text-[#4A4A47] max-w-xl">
             With 3–4 years of experience creating captivating graphic designs and videos, my
             practice blends crisp structural clarity with motion-driven pacing and user-centric
             design principles—stripping away excess until only intention, form, and timing remain.
@@ -53,14 +53,14 @@ export default function AboutView() {
 
           {/* Skills & Expertise */}
           <div className="pt-4 border-t border-[#111111]/10">
-            <span className="block text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A] mb-3">
+            <span className="block text-[11px] lg:text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A] mb-3">
               Skills &amp; Expertise
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               {SKILLS.map((skill, idx) => (
                 <div
                   key={skill}
-                  className="border border-[#111111]/12 rounded-lg px-3.5 py-2.5 flex items-center justify-between bg-white/40"
+                  className="border border-[#111111]/12 rounded-lg px-3.5 py-3 lg:py-2.5 flex items-center justify-between bg-white/40"
                 >
                   <span className="text-xs font-medium text-[#111111]">{skill}</span>
                   <span className="font-mono text-[10px] text-[#6E6E6A]">0{idx + 1}</span>
@@ -77,7 +77,7 @@ export default function AboutView() {
           transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 flex flex-col gap-3.5"
         >
-          <span className="text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
+          <span className="text-[11px] lg:text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
             Beyond Pixels — Creative Disciplines
           </span>
 
@@ -95,7 +95,7 @@ export default function AboutView() {
                     <h3 className="text-lg md:text-xl font-semibold tracking-tight text-[#111111] group-hover:translate-x-1 transition-transform duration-300">
                       {item.title}
                     </h3>
-                    <p className="text-xs md:text-sm text-[#6E6E6A] mt-1 leading-relaxed max-w-md">
+                    <p className="text-[13.5px] md:text-sm text-[#6E6E6A] mt-1 leading-relaxed max-w-md">
                       {item.description}
                     </p>
                   </div>

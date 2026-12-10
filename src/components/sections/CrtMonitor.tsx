@@ -62,14 +62,14 @@ export default function CrtMonitor({
     <div className="w-full relative select-none">
       {/* Studio CRT Housing — crisp matte charcoal hardware on Swiss paper */}
       <div
-        className={`bg-[#181817] rounded-2xl border border-[#111111]/15 shadow-[0_24px_60px_-20px_rgba(17,17,17,0.22)] flex flex-col sm:flex-row ${
-          compact ? "p-2.5 md:p-3.5 gap-2.5 md:gap-4" : "p-3.5 md:p-6 gap-4 md:gap-6"
+        className={`bg-[#181817] rounded-2xl border border-[#111111]/15 shadow-[0_18px_45px_-20px_rgba(17,17,17,0.22)] flex flex-col sm:flex-row ${
+          compact ? "p-2 md:p-3.5 gap-2 md:gap-4" : "p-2.5 md:p-6 gap-2.5 md:gap-6"
         }`}
       >
         {/* TV Screen Bezel */}
         <div
           className={`flex-1 bg-[#0B0B0A] rounded-xl border border-white/10 relative flex items-center justify-center shadow-[inset_0_0_32px_#000] overflow-hidden ${
-            compact ? "p-2 md:p-3" : "p-2.5 md:p-4"
+            compact ? "p-1.5 md:p-3" : "p-2 md:p-4"
           }`}
         >
           {/* Display Tube */}
@@ -135,8 +135,8 @@ export default function CrtMonitor({
         <div
           className={`bg-[#131312] rounded-xl border border-white/10 flex flex-row sm:flex-col items-center justify-around sm:justify-center ${
             compact
-              ? "w-full sm:w-20 md:w-24 p-2.5 sm:py-3 gap-2 sm:gap-3.5"
-              : "w-full sm:w-28 p-3.5 sm:py-5 gap-3 sm:gap-5"
+              ? "w-full sm:w-20 md:w-24 px-2 py-2 sm:py-3 gap-2 sm:gap-3.5"
+              : "w-full sm:w-28 px-3 py-2.5 sm:py-5 gap-3 sm:gap-5"
           }`}
         >
           {/* Play / Pause */}
