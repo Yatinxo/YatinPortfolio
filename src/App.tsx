@@ -1,23 +1,53 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Header, { type PortfolioView } from "./components/layout/Header";
 import Footer from "./components/layout/Footer";
 import CustomCursor from "./components/ui/CustomCursor";
+import LoadingScreen from "./components/ui/LoadingScreen";
 import OverviewView from "./components/sections/OverviewView";
 import WorksView from "./components/sections/WorksView";
 import AboutView from "./components/sections/AboutView";
 import ContactView from "./components/sections/ContactView";
 
 export function App() {
+  const [isLoading, setIsLoading] = useState(true);
   const [activeView, setActiveView] = useState<PortfolioView>("overview");
+  const [workSubpage, setWorkSubpage] = useState<"videos" | "rose-font">("videos");
   const [channel, setChannel] = useState(0);
+  const mainRef = useRef<HTMLElement>(null);
+
+  const handleLoadComplete = useCallback(() => {
+    setIsLoading(false);
+  }, []);
+
+  const handleSelectView = useCallback((view: PortfolioView) => {
+    if (view === "works") {
+      setWorkSubpage("videos");
+    }
+    setActiveView(view);
+    mainRef.current?.scrollTo({ top: 0 });
+  }, []);
+
+  const handleWorkSubpageChange = useCallback((next: "videos" | "rose-font") => {
+    setWorkSubpage(next);
+    mainRef.current?.scrollTo({ top: 0 });
+  }, []);
+
+  useEffect(() => {
+    mainRef.current?.scrollTo({ top: 0 });
+  }, [activeView]);
 
   return (
     <div className="h-dvh w-screen overflow-hidden bg-[#FAFAF8] text-[#111111] flex flex-col">
       <CustomCursor />
-      <Header activeView={activeView} onSelectView={setActiveView} />
 
-      <main className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden relative">
+      <AnimatePresence>
+        {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
+      </AnimatePresence>
+
+      <Header activeView={activeView} onSelectView={handleSelectView} />
+
+      <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden relative">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeView}
@@ -25,23 +55,25 @@ export function App() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full w-full"
+            className="min-h-full lg:h-full w-full"
           >
             {activeView === "overview" && (
               <OverviewView
                 channel={channel}
                 onChannelChange={setChannel}
-                onSelectView={setActiveView}
+                onSelectView={handleSelectView}
               />
             )}
-            {activeView === "works" && <WorksView />}
+            {activeView === "works" && (
+              <WorksView subpage={workSubpage} onSubpageChange={handleWorkSubpageChange} />
+            )}
             {activeView === "about" && <AboutView />}
             {activeView === "contact" && <ContactView />}
           </motion.div>
         </AnimatePresence>
       </main>
 
-      <Footer onSelectView={setActiveView} />
+      <Footer onSelectView={handleSelectView} />
     </div>
   );
 }

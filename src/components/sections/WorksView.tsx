@@ -68,7 +68,7 @@ function WorkVideoCard({ video, index }: { video: VideoProject; index: number })
         </span>
 
         {/* Bottom-right playback & audio controls */}
-        <div className="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300">
+        <div className="absolute bottom-3 right-3 flex items-center gap-1.5 opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity duration-300">
           <button
             type="button"
             onClick={(e) => {
@@ -105,9 +105,12 @@ function WorkVideoCard({ video, index }: { video: VideoProject; index: number })
   );
 }
 
-export default function WorksView() {
-  const [subpage, setSubpage] = useState<"videos" | "rose-font">("videos");
+interface WorksViewProps {
+  subpage: "videos" | "rose-font";
+  onSubpageChange: (subpage: "videos" | "rose-font") => void;
+}
 
+export default function WorksView({ subpage, onSubpageChange }: WorksViewProps) {
   return (
     <AnimatePresence mode="wait">
       {subpage === "rose-font" ? (
@@ -117,9 +120,9 @@ export default function WorksView() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.24, ease: EASE }}
-          className="h-full w-full"
+          className="min-h-full lg:h-full w-full"
         >
-          <RoseFontView onBack={() => setSubpage("videos")} />
+          <RoseFontView onBack={() => onSubpageChange("videos")} />
         </motion.div>
       ) : (
         <motion.div
@@ -153,7 +156,7 @@ export default function WorksView() {
               </p>
               <button
                 type="button"
-                onClick={() => setSubpage("rose-font")}
+                onClick={() => onSubpageChange("rose-font")}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#111111]/18 text-xs font-medium text-[#111111] hover:border-[#111111] hover:bg-[#111111] hover:text-[#FAFAF8] transition-colors"
               >
                 <span>Rose Font — Story &amp; Letters</span>
