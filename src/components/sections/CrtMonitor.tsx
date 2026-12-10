@@ -13,25 +13,15 @@ export default function CrtMonitor({
   onChannelChange,
   compact = false,
 }: CrtMonitorProps) {
-  const [isSwitching, setIsSwitching] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const switchTimerRef = useRef<number | null>(null);
 
   const activeVideo = VIDEOS[channel] ?? VIDEOS[0];
 
   useEffect(() => {
-    return () => {
-      if (switchTimerRef.current) {
-        window.clearTimeout(switchTimerRef.current);
-      }
-    };
-  }, []);
-
-  useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl || isSwitching) return;
+    if (!videoEl) return;
     if (isPlaying) {
       videoEl.play().catch(() => {
         // Ignore autoplay promise rejection if browser blocks unmuted playback
@@ -39,92 +29,54 @@ export default function CrtMonitor({
     } else {
       videoEl.pause();
     }
-  }, [isPlaying, channel, isSwitching]);
+  }, [isPlaying, channel]);
 
   const switchChannel = (direction: "up" | "down") => {
-    if (isSwitching || VIDEOS.length <= 1) return;
-
-    setIsSwitching(true);
-    switchTimerRef.current = window.setTimeout(() => {
-      const next =
-        direction === "up"
-          ? (channel + 1) % VIDEOS.length
-          : channel === 0
-            ? VIDEOS.length - 1
-            : channel - 1;
-      onChannelChange(next);
-      setIsPlaying(true);
-      window.setTimeout(() => setIsSwitching(false), 180);
-    }, 140);
+    if (VIDEOS.length <= 1) return;
+    const next =
+      direction === "up"
+        ? (channel + 1) % VIDEOS.length
+        : channel === 0
+          ? VIDEOS.length - 1
+          : channel - 1;
+    onChannelChange(next);
+    setIsPlaying(true);
   };
 
   return (
     <div className="w-full relative select-none">
-      {/* Studio CRT Housing — calm matte charcoal hardware */}
+      {/* Studio Monitor Housing */}
       <div
         className={`bg-[#181817] rounded-2xl border border-[#111111]/12 shadow-[0_12px_32px_-16px_rgba(17,17,17,0.16)] flex flex-col sm:flex-row ${
           compact ? "p-2 md:p-3.5 gap-2 md:gap-4" : "p-2.5 md:p-5 gap-2.5 md:gap-5"
         }`}
       >
-        {/* TV Screen Bezel */}
+        {/* Screen Bezel */}
         <div
-          className={`flex-1 bg-[#0B0B0A] rounded-xl border border-white/10 relative flex items-center justify-center shadow-[inset_0_0_32px_#000] overflow-hidden ${
+          className={`flex-1 bg-[#0B0B0A] rounded-xl border border-white/10 relative flex items-center justify-center overflow-hidden ${
             compact ? "p-1.5 md:p-3" : "p-2 md:p-4"
           }`}
         >
-          {/* Display Tube */}
+          {/* Clean Display Frame */}
           <div className="relative w-full aspect-video bg-[#050505] rounded-lg overflow-hidden border border-[#242422]">
             <AnimatePresence mode="wait">
-              {!isSwitching ? (
-                <motion.video
-                  key={`video-${activeVideo.id}`}
-                  initial={{ opacity: 0, filter: "brightness(2.4) contrast(1.6)" }}
-                  animate={{ opacity: 1, filter: "brightness(1) contrast(1.06)" }}
-                  exit={{ opacity: 0, filter: "brightness(2.4)" }}
-                  transition={{ duration: 0.18 }}
-                  ref={videoRef}
-                  src={activeVideo.src}
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  onClick={() => setIsPlaying((prev) => !prev)}
-                  data-cursor={isPlaying ? "PAUSE" : "PLAY"}
-                  className="w-full h-full object-contain cursor-pointer"
-                />
-              ) : (
-                <div className="w-full h-full bg-[#111] flex items-center justify-center">
-                  <div
-                    className="w-full h-full opacity-35 bg-repeat"
-                    style={{
-                      backgroundImage: `url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noise)"/></svg>')`,
-                    }}
-                  />
-                </div>
-              )}
+              <motion.video
+                key={`video-${activeVideo.id}`}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                ref={videoRef}
+                src={activeVideo.src}
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+                onClick={() => setIsPlaying((prev) => !prev)}
+                data-cursor={isPlaying ? "PAUSE" : "PLAY"}
+                className="w-full h-full object-contain cursor-pointer"
+              />
             </AnimatePresence>
-
-            {/* CRT Scanlines */}
-            <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.16)_50%)] bg-[length:100%_4px] z-10 mix-blend-overlay" />
-
-            {/* CRT Vignette */}
-            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_60%,rgba(0,0,0,0.45)_100%)] z-10" />
-
-            {/* Retro TV OSD */}
-            <div className="absolute top-3 right-3 md:top-4 md:right-5 z-20 pointer-events-none opacity-85 mix-blend-screen text-right">
-              <span className="block font-mono text-[11px] md:text-[15px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
-                CH {activeVideo.index}
-              </span>
-              <span className="block font-mono text-[9px] md:text-[11px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] mt-0.5">
-                VOL {isMuted ? "MUTE" : "ON"}
-              </span>
-            </div>
-
-            <div className="absolute bottom-3 left-3 md:bottom-4 md:left-5 z-20 pointer-events-none opacity-85 mix-blend-screen">
-              <span className="font-mono text-[9px] md:text-[11px] uppercase tracking-widest text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
-                {isPlaying ? "► RUNNING" : "❚❚ PAUSED"}
-              </span>
-            </div>
           </div>
         </div>
 
