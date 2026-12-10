@@ -1,8 +1,9 @@
-import { motion } from "framer-motion";
-import { Volume2, VolumeX, Play, Pause } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
 import { VIDEOS, type VideoProject } from "../../data/portfolio";
 import RoseText from "../ui/RoseText";
+import RoseFontView from "./RoseFontView";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -105,37 +106,72 @@ function WorkVideoCard({ video, index }: { video: VideoProject; index: number })
 }
 
 export default function WorksView() {
-  return (
-    <div className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-8 pb-10 lg:pb-8 flex flex-col justify-between gap-7 lg:gap-8 min-h-0">
-      {/* Editorial Section Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: EASE }}
-        className="flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 border-b border-[#111111]/10 pb-4 shrink-0"
-      >
-        <div>
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
-            Selected Work
-          </span>
-          <h2 className="text-[1.9rem] sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-2 flex flex-wrap items-baseline gap-x-3">
-            <span>Motion &amp; Visual</span>
-            <RoseText text="Direction" className="text-[0.95em]" />
-          </h2>
-        </div>
-        <p className="text-[13.5px] lg:text-xs text-[#6E6E6A] max-w-xs leading-relaxed">
-          Click any video to pause or unmute.
-        </p>
-      </motion.div>
+  const [subpage, setSubpage] = useState<"videos" | "rose-font">("videos");
 
-      {/* Pure Full-Width Work Videos Grid */}
-      <div className="flex-1 min-h-0 flex items-center">
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-7 lg:gap-9">
-          {VIDEOS.map((video, idx) => (
-            <WorkVideoCard key={video.id} video={video} index={idx} />
-          ))}
-        </div>
-      </div>
-    </div>
+  return (
+    <AnimatePresence mode="wait">
+      {subpage === "rose-font" ? (
+        <motion.div
+          key="rose-font-subpage"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: EASE }}
+          className="h-full w-full"
+        >
+          <RoseFontView onBack={() => setSubpage("videos")} />
+        </motion.div>
+      ) : (
+        <motion.div
+          key="work-videos-page"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: 0.24, ease: EASE }}
+          className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-8 pb-10 lg:pb-8 flex flex-col justify-between gap-7 lg:gap-8 min-h-0"
+        >
+          {/* Editorial Section Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#111111]/10 pb-4 shrink-0"
+          >
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+                Selected Work
+              </span>
+              <h2 className="text-[1.9rem] sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-2 flex flex-wrap items-baseline gap-x-3">
+                <span>Motion &amp; Visual</span>
+                <RoseText text="Direction" className="text-[0.95em]" />
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <p className="text-[13px] lg:text-xs text-[#6E6E6A]">
+                Click any video to pause or unmute.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubpage("rose-font")}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#111111]/18 text-xs font-medium text-[#111111] hover:border-[#111111] hover:bg-[#111111] hover:text-[#FAFAF8] transition-colors"
+              >
+                <span>Rose Font — Story &amp; Letters</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Pure Full-Width Work Videos Grid */}
+          <div className="flex-1 min-h-0 flex items-center">
+            <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-7 lg:gap-9">
+              {VIDEOS.map((video, idx) => (
+                <WorkVideoCard key={video.id} video={video} index={idx} />
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
