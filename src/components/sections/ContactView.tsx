@@ -33,7 +33,9 @@ export default function ContactView() {
         transition={{ duration: 0.5, delay: 0.06, ease: EASE }}
         className="my-auto py-4 lg:py-6 flex flex-col gap-5"
       >
-        <p className="text-xs uppercase tracking-[0.18em] text-[#6E6E6A]">Say hello</p>
+        <div>
+          <RoseText text="Say hello" className="text-[1.25rem] md:text-[1.45rem]" />
+        </div>
 
         <h2 className="text-[clamp(2rem,8.2vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[1.08] text-[#111111] max-w-4xl flex flex-wrap items-baseline gap-x-3 sm:gap-x-4 gap-y-2">
           <span>Let&apos;s make something</span>

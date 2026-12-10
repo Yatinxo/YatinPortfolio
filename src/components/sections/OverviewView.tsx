@@ -35,7 +35,7 @@ export default function OverviewView({
   return (
     <div className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-0 flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-0 pb-10 lg:pb-0">
       {/* LEFT COLUMN (Desktop): Introduction, Selected Work & Direct Contact */}
-      <div className="contents lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:py-8 lg:pr-10 lg:border-r lg:border-[#111111]/8 lg:gap-6 lg:min-h-0">
+      <div className="contents lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:py-8 lg:pr-10 lg:border-r lg:border-[#111111]/8 lg:gap-5 lg:min-h-0">
         {/* 1. Intro Block */}
         <motion.div
           variants={fadeUp}
@@ -47,9 +47,7 @@ export default function OverviewView({
           <h1 className="leading-none">
             <RoseText
               text="Yatin Thakur"
-              className="text-[clamp(2.35rem,7.8vw,3rem)] lg:text-[clamp(2.6rem,4vw,4.1rem)]"
-              letterGap="-0.025em"
-              wordGap="0.34em"
+              className="text-[clamp(2.4rem,7.8vw,3.1rem)] lg:text-[clamp(2.65rem,4vw,4.15rem)]"
             />
           </h1>
 
@@ -57,7 +55,7 @@ export default function OverviewView({
             Visual &amp; Motion Designer
           </p>
 
-          <p className="mt-4 text-[14.5px] lg:text-[14px] leading-[1.7] text-[#3A3A37] max-w-md">
+          <p className="mt-3.5 text-[14.5px] lg:text-[14px] leading-[1.7] text-[#3A3A37] max-w-md">
             I&apos;m based in Chandigarh, originally from Himachal Pradesh. Over the past 3–4
             years, I&apos;ve been designing, editing, and bringing ideas to life through visuals
             and motion.
@@ -72,10 +70,8 @@ export default function OverviewView({
           transition={{ duration: 0.5, delay: 0.08, ease: EASE }}
           className="order-3 lg:order-2"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
-              Selected Work
-            </span>
+          <div className="flex items-baseline justify-between mb-3">
+            <RoseText text="Selected Work" className="text-[1.15rem] md:text-[1.3rem]" />
             <button
               type="button"
               onClick={() => onSelectView("works")}
@@ -93,7 +89,7 @@ export default function OverviewView({
                   key={video.id}
                   type="button"
                   onClick={() => onChannelChange(idx)}
-                  className="w-full py-3.5 flex items-center justify-between gap-4 text-left group transition-colors"
+                  className="w-full py-3 flex items-center justify-between gap-4 text-left group transition-colors"
                 >
                   <div className="flex items-baseline gap-3.5 min-w-0">
                     <span

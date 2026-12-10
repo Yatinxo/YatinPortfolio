@@ -16,7 +16,7 @@ export default function AboutView() {
       >
         <div>
           <span className="text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">About</span>
-          <h2 className="text-[1.9rem] sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1.5 flex flex-wrap items-baseline gap-x-3.5">
+          <h2 className="text-[1.9rem] sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-2 flex flex-wrap items-baseline gap-x-3.5">
             <RoseText text="Yatin Thakur" className="text-[0.95em]" />
           </h2>
         </div>
@@ -42,11 +42,11 @@ export default function AboutView() {
             work that feels intentional.
           </p>
 
-          {/* Disciplines — clean typographic list without card clutter */}
+          {/* Disciplines */}
           <div className="pt-5 border-t border-[#111111]/10">
-            <span className="block text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A] mb-3.5">
-              What I Do
-            </span>
+            <div className="mb-3.5">
+              <RoseText text="What I Do" className="text-[1.15rem] md:text-[1.25rem]" />
+            </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4">
               {SKILLS.map((skill) => (
                 <span key={skill} className="text-[13.5px] font-medium text-[#111111]">
@@ -64,17 +64,17 @@ export default function AboutView() {
           transition={{ duration: 0.5, delay: 0.12, ease: EASE }}
           className="lg:col-span-6 flex flex-col gap-3.5"
         >
-          <span className="text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
-            Outside of Work
-          </span>
+          <div>
+            <RoseText text="Outside of Work" className="text-[1.15rem] md:text-[1.3rem]" />
+          </div>
 
           <div className="divide-y divide-[#111111]/10 border-y border-[#111111]/10">
             {BEYOND_PIXELS.map((item) => (
               <div key={item.title} className="py-4 md:py-5">
-                <h3 className="text-base md:text-lg font-medium tracking-tight text-[#111111]">
-                  {item.title}
+                <h3 className="leading-none">
+                  <RoseText text={item.title} className="text-[1.25rem] md:text-[1.45rem]" />
                 </h3>
-                <p className="text-[13.5px] md:text-sm text-[#6E6E6A] mt-1 leading-relaxed max-w-md">
+                <p className="text-[13.5px] md:text-sm text-[#6E6E6A] mt-2 leading-relaxed max-w-md">
                   {item.description}
                 </p>
               </div>

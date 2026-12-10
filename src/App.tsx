@@ -34,9 +34,7 @@ export function App() {
                 onSelectView={setActiveView}
               />
             )}
-            {activeView === "works" && (
-              <WorksView channel={channel} onChannelChange={setChannel} />
-            )}
+            {activeView === "works" && <WorksView />}
             {activeView === "about" && <AboutView />}
             {activeView === "contact" && <ContactView />}
           </motion.div>
