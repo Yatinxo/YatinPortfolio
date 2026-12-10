@@ -60,10 +60,10 @@ export default function CrtMonitor({
 
   return (
     <div className="w-full relative select-none">
-      {/* Studio CRT Housing — crisp matte charcoal hardware on Swiss paper */}
+      {/* Studio CRT Housing — calm matte charcoal hardware */}
       <div
-        className={`bg-[#181817] rounded-2xl border border-[#111111]/15 shadow-[0_18px_45px_-20px_rgba(17,17,17,0.22)] flex flex-col sm:flex-row ${
-          compact ? "p-2 md:p-3.5 gap-2 md:gap-4" : "p-2.5 md:p-6 gap-2.5 md:gap-6"
+        className={`bg-[#181817] rounded-2xl border border-[#111111]/12 shadow-[0_12px_32px_-16px_rgba(17,17,17,0.16)] flex flex-col sm:flex-row ${
+          compact ? "p-2 md:p-3.5 gap-2 md:gap-4" : "p-2.5 md:p-5 gap-2.5 md:gap-5"
         }`}
       >
         {/* TV Screen Bezel */}
@@ -108,10 +108,7 @@ export default function CrtMonitor({
             <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(transparent_50%,rgba(0,0,0,0.16)_50%)] bg-[length:100%_4px] z-10 mix-blend-overlay" />
 
             {/* CRT Vignette */}
-            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_55%,rgba(0,0,0,0.55)_100%)] z-10" />
-
-            {/* Subtle Screen Glare */}
-            <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-white/10 to-transparent z-10 w-full h-[55%] skew-y-12 origin-top-left opacity-15 transform -translate-y-8" />
+            <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,transparent_60%,rgba(0,0,0,0.45)_100%)] z-10" />
 
             {/* Retro TV OSD */}
             <div className="absolute top-3 right-3 md:top-4 md:right-5 z-20 pointer-events-none opacity-85 mix-blend-screen text-right">
@@ -151,7 +148,7 @@ export default function CrtMonitor({
               data-cursor={isPlaying ? "PAUSE" : "PLAY"}
               className={`${
                 compact ? "w-10 h-10 md:w-11 md:h-11" : "w-12 h-12 md:w-14 md:h-14"
-              } rounded-full bg-gradient-to-b from-[#2b2b29] to-[#1a1a19] border border-[#383835] shadow-[0_6px_14px_rgba(0,0,0,0.75),inset_0_1px_2px_rgba(255,255,255,0.12)] active:translate-y-0.5 transition-all flex items-center justify-center text-[#E5E2E1]`}
+              } rounded-full bg-[#242422] hover:bg-[#2E2E2B] border border-[#383835] active:translate-y-0.5 transition-all flex items-center justify-center text-[#E5E2E1]`}
             >
               {isPlaying ? (
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
@@ -177,9 +174,9 @@ export default function CrtMonitor({
               data-cursor="NEXT"
               className={`${
                 compact ? "w-10 h-10 md:w-11 md:h-11" : "w-12 h-12 md:w-14 md:h-14"
-              } rounded-full bg-gradient-to-b from-[#2b2b29] to-[#1a1a19] border border-[#383835] shadow-[0_6px_14px_rgba(0,0,0,0.75),inset_0_1px_2px_rgba(255,255,255,0.12)] active:translate-y-0.5 transition-all flex items-center justify-center`}
+              } rounded-full bg-[#242422] hover:bg-[#2E2E2B] border border-[#383835] active:translate-y-0.5 transition-all flex items-center justify-center`}
             >
-              <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#0d0d0c] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9)]" />
+              <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#111110]" />
             </button>
           </div>
 
@@ -195,9 +192,9 @@ export default function CrtMonitor({
               data-cursor="PREV"
               className={`${
                 compact ? "w-10 h-10 md:w-11 md:h-11" : "w-12 h-12 md:w-14 md:h-14"
-              } rounded-full bg-gradient-to-b from-[#2b2b29] to-[#1a1a19] border border-[#383835] shadow-[0_6px_14px_rgba(0,0,0,0.75),inset_0_1px_2px_rgba(255,255,255,0.12)] active:translate-y-0.5 transition-all flex items-center justify-center`}
+              } rounded-full bg-[#242422] hover:bg-[#2E2E2B] border border-[#383835] active:translate-y-0.5 transition-all flex items-center justify-center`}
             >
-              <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#0d0d0c] shadow-[inset_0_2px_5px_rgba(0,0,0,0.9)]" />
+              <div className="w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#111110]" />
             </button>
           </div>
 
@@ -213,13 +210,13 @@ export default function CrtMonitor({
               data-cursor={isMuted ? "UNMUTE" : "MUTE"}
               className={`${
                 compact ? "w-10 h-10 md:w-11 md:h-11" : "w-12 h-12 md:w-14 md:h-14"
-              } rounded-full bg-gradient-to-b from-[#2b2b29] to-[#1a1a19] border border-[#383835] shadow-[0_6px_14px_rgba(0,0,0,0.75),inset_0_1px_2px_rgba(255,255,255,0.12)] active:translate-y-0.5 transition-all flex items-center justify-center`}
+              } rounded-full bg-[#242422] hover:bg-[#2E2E2B] border border-[#383835] active:translate-y-0.5 transition-all flex items-center justify-center`}
             >
               <div
-                className={`w-4 h-4 md:w-5 md:h-5 rounded-full shadow-[inset_0_2px_5px_rgba(0,0,0,0.9)] transition-colors ${
+                className={`w-4 h-4 md:w-5 md:h-5 rounded-full transition-colors ${
                   !isMuted
-                    ? "bg-[#003300] border border-[#00ff00] shadow-[0_0_10px_rgba(0,255,0,0.7)]"
-                    : "bg-[#0d0d0c]"
+                    ? "bg-[#003300] border border-[#00ff00]"
+                    : "bg-[#111110]"
                 }`}
               />
             </button>

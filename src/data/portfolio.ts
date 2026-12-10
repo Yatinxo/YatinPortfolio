@@ -14,20 +14,18 @@ export const VIDEOS: VideoProject[] = [
     index: "01",
     src: "/MotionFinal4.mp4",
     title: "Motion Reel",
-    category: "Motion Design / Direction",
+    category: "Motion Design & Direction",
     year: "2025",
-    description:
-      "A rhythmic compilation of kinetic typography, spatial pacing, and visual storytelling built around precision timing.",
+    description: "A collection of motion studies, kinetic type, and visual edits.",
   },
   {
     id: "spotify-promo",
     index: "02",
     src: "/SpotifyFinal.mp4",
     title: "Spotify Promo",
-    category: "Brand Film / Kinetic Type",
+    category: "Brand Film & Motion",
     year: "2026",
-    description:
-      "High-contrast promotional sequence marrying bold typographic hierarchy with audio-driven motion cadence.",
+    description: "A short promotional film built around bold type and audio rhythm.",
   },
 ];
 
@@ -37,24 +35,21 @@ export const SKILLS = [
   "Art Direction",
   "Kinetic Typography",
   "Visual Identity",
-  "Sound Sync & Pacing",
+  "Sound & Pacing",
 ];
 
 export const BEYOND_PIXELS = [
   {
-    index: "01",
     title: "Football",
-    description: "A constant source of energy, spatial awareness, and team strategy.",
+    description: "Keeps me sharp—I love the pace, movement, and teamwork.",
   },
   {
-    index: "02",
     title: "Music",
-    description: "Exploring soundscapes, cadence, and rhythm that shape visual timing.",
+    description: "Shapes how I hear rhythm, pacing, and timing in every edit.",
   },
   {
-    index: "03",
     title: "Drawing",
-    description: "Returning to the quiet fundamentals of proportion, form, and line.",
+    description: "Where most ideas begin—just paper, line, and simple form.",
   },
 ];
 

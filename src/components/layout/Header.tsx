@@ -8,8 +8,8 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: { id: PortfolioView; label: string }[] = [
-  { id: "overview", label: "Overview" },
-  { id: "works", label: "Works" },
+  { id: "overview", label: "Home" },
+  { id: "works", label: "Work" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
