@@ -23,11 +23,9 @@ export default {
           "-apple-system",
           "sans-serif",
         ],
-        serif: [
-          "Instrument Serif",
-          "Georgia",
-          "Times New Roman",
-          "serif",
+        pixel: [
+          "Pixelify Sans",
+          "monospace",
         ],
       },
     },

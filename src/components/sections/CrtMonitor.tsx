@@ -115,17 +115,17 @@ export default function CrtMonitor({
 
             {/* Retro TV OSD */}
             <div className="absolute top-3 right-3 md:top-4 md:right-5 z-20 pointer-events-none opacity-85 mix-blend-screen text-right">
-              <span className="block font-mono text-[11px] md:text-[15px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
+              <span className="block font-pixel text-xs md:text-base text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
                 CH {activeVideo.index}
               </span>
-              <span className="block font-mono text-[9px] md:text-[11px] text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] mt-0.5">
+              <span className="block font-pixel text-[10px] md:text-xs text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)] mt-0.5">
                 VOL {isMuted ? "MUTE" : "ON"}
               </span>
             </div>
 
             <div className="absolute bottom-3 left-3 md:bottom-4 md:left-5 z-20 pointer-events-none opacity-85 mix-blend-screen">
-              <span className="font-mono text-[9px] md:text-[11px] uppercase tracking-widest text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
-                {isPlaying ? "PLAY ►" : "PAUSE ❚❚"} {activeVideo.title}
+              <span className="font-pixel text-[10px] md:text-xs uppercase tracking-widest text-[#00ff00] font-bold drop-shadow-[0_0_8px_rgba(0,255,0,0.8)]">
+                {isPlaying ? "► RUNNING" : "❚❚ PAUSED"}
               </span>
             </div>
           </div>
@@ -142,7 +142,7 @@ export default function CrtMonitor({
           {/* Play / Pause */}
           <div className="flex flex-col items-center gap-1.5">
             <span className="text-[9px] uppercase font-medium text-[#7A7A76] tracking-[0.18em]">
-              {isPlaying ? "PAUSE" : "PLAY"}
+              {isPlaying ? "HOLD" : "PLAY"}
             </span>
             <button
               type="button"

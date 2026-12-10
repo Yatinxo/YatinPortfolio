@@ -8,12 +8,9 @@ export default function Footer({ onSelectView }: FooterProps) {
   return (
     <footer className="w-full shrink-0 border-t border-[#111111]/10 bg-[#FAFAF8]">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-11 md:h-12 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center">
           <span className="text-[10px] md:text-[11px] tracking-[0.28em] font-medium uppercase text-[#6E6E6A]">
             ©2026 YETI
-          </span>
-          <span className="hidden sm:inline-block text-[10px] tracking-[0.24em] uppercase text-[#6E6E6A]/70">
-            Himachal Pradesh, IN
           </span>
         </div>
 

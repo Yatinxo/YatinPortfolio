@@ -7,9 +7,9 @@ interface HeaderProps {
   onSelectView: (view: PortfolioView) => void;
 }
 
-const NAV_ITEMS: { id: PortfolioView; label: string; count?: string }[] = [
+const NAV_ITEMS: { id: PortfolioView; label: string }[] = [
   { id: "overview", label: "Overview" },
-  { id: "works", label: "Works", count: "02" },
+  { id: "works", label: "Works" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -18,25 +18,18 @@ export default function Header({ activeView, onSelectView }: HeaderProps) {
   return (
     <header className="w-full shrink-0 border-b border-[#111111]/10 bg-[#FAFAF8] z-40">
       <div className="max-w-[1440px] mx-auto px-5 md:px-10 h-14 md:h-16 flex items-center justify-between gap-4">
-        {/* Left: Logo & Name */}
+        {/* Left: Logo only */}
         <button
           type="button"
           onClick={() => onSelectView("overview")}
-          className="flex items-center gap-3 text-left group focus:outline-none"
+          aria-label="Home"
+          className="flex items-center group focus:outline-none"
         >
           <img
             src="/logo.png"
-            alt="Yatin Thakur Logo"
+            alt="Logo"
             className="h-6 md:h-7 w-auto object-contain invert transition-transform duration-300 group-hover:scale-105"
           />
-          <div className="flex items-baseline gap-2">
-            <span className="text-sm md:text-[15px] font-semibold tracking-tight text-[#111111]">
-              Yatin Thakur
-            </span>
-            <span className="hidden lg:inline-block font-serif italic text-sm text-[#6E6E6A]">
-              Visual &amp; Motion
-            </span>
-          </div>
         </button>
 
         {/* Right: Editorial View Links + Social Icons */}
@@ -56,9 +49,6 @@ export default function Header({ activeView, onSelectView }: HeaderProps) {
                   }`}
                 >
                   <span>{item.label}</span>
-                  {item.count && (
-                    <sup className="ml-0.5 text-[9px] text-[#6E6E6A]">{item.count}</sup>
-                  )}
                   {isActive && (
                     <motion.span
                       layoutId="header-nav-indicator"
