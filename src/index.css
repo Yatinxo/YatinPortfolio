@@ -19,6 +19,13 @@
   }
 }
 
+@media (pointer: fine) {
+  html.custom-cursor-ready,
+  html.custom-cursor-ready * {
+    cursor: none !important;
+  }
+}
+
 /* Minimal hairline scrollbar for compact inner containers on small viewports */
 ::-webkit-scrollbar {
   width: 4px;
