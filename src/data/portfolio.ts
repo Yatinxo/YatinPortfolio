@@ -27,6 +27,15 @@ export const VIDEOS: VideoProject[] = [
     year: "2026",
     description: "A short promotional film built around bold type and audio rhythm.",
   },
+  {
+    id: "kekka-hiring",
+    index: "03",
+    src: "/Kekka_Hiring.mp4",
+    title: "Kekka Hiring",
+    category: "Campaign Edit & Motion",
+    year: "2026",
+    description: "A vertical campaign edit with masked typography and tight pacing.",
+  },
 ];
 
 export const SKILLS = [

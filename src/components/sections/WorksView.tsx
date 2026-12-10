@@ -37,7 +37,7 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
       {/* Main Split: Project Previews + Studio CRT Monitor */}
       <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* Project Previews Grid */}
-        <div className="order-2 lg:order-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-7">
+        <div className="order-2 lg:order-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-5">
           {VIDEOS.map((video, idx) => {
             const isActive = idx === channel;
             return (
@@ -51,7 +51,7 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
                 className="group text-left flex flex-col focus:outline-none"
               >
                 <div
-                  className={`relative w-full aspect-[16/10] bg-[#111111] overflow-hidden rounded-xl border transition-colors duration-300 ${
+                  className={`relative w-full aspect-[16/10] bg-[#141413] overflow-hidden rounded-xl border transition-colors duration-300 ${
                     isActive
                       ? "border-[#111111]"
                       : "border-[#111111]/12 group-hover:border-[#111111]/40"
@@ -63,7 +63,7 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
                     loop
                     muted
                     playsInline
-                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                    className="w-full h-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                   <div className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#FAFAF8]/90 text-[#111111] font-mono text-[10px] tracking-widest">
                     {video.index}
