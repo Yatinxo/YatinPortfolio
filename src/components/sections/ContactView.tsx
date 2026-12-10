@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { SOCIAL_LINKS } from "../../data/portfolio";
+import RoseText from "../ui/RoseText";
 
 export default function ContactView() {
   const [copied, setCopied] = useState(false);
@@ -20,10 +21,10 @@ export default function ContactView() {
         transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className="flex items-center justify-between border-b border-[#111111]/10 pb-4 shrink-0"
       >
-        <span className="font-pixel text-xs uppercase tracking-[0.2em] text-[#6E6E6A]">
+        <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E6E6A]">
           Contact &amp; Inquiries
         </span>
-        <span className="font-pixel text-xs uppercase tracking-[0.2em] text-[#6E6E6A]">
+        <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E6E6A]">
           Chandigarh · Himachal Pradesh
         </span>
       </motion.div>
@@ -34,14 +35,14 @@ export default function ContactView() {
         transition={{ duration: 0.48, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
         className="my-auto py-6 flex flex-col gap-6"
       >
-        <p className="font-pixel text-xs uppercase tracking-[0.2em] text-[#6E6E6A]">
+        <p className="text-xs uppercase tracking-[0.22em] text-[#6E6E6A]">
           Ready to collaborate?
         </p>
 
-        <h2 className="text-[clamp(2.25rem,5.5vw,5rem)] font-semibold tracking-[-0.04em] leading-[0.98] text-[#111111] max-w-4xl">
-          Let&apos;s build something{" "}
-          <span className="font-pixel font-normal uppercase text-[#6E6E6A]">extraordinary</span>{" "}
-          together.
+        <h2 className="text-[clamp(2.2rem,5vw,4.6rem)] font-semibold tracking-[-0.04em] leading-[1.06] text-[#111111] max-w-4xl flex flex-wrap items-baseline gap-x-4">
+          <span>Let&apos;s build something</span>
+          <RoseText text="extraordinary" className="text-[0.95em]" />
+          <span>together.</span>
         </h2>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">

@@ -23,10 +23,6 @@ export default {
           "-apple-system",
           "sans-serif",
         ],
-        pixel: [
-          "Pixelify Sans",
-          "monospace",
-        ],
       },
     },
   },

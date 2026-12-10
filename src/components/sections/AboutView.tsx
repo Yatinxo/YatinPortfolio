@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { BEYOND_PIXELS, SKILLS } from "../../data/portfolio";
+import RoseText from "../ui/RoseText";
 
 const DISCIPLINE_TAGS = ["A", "B", "C"];
 
@@ -14,15 +15,15 @@ export default function AboutView() {
         className="border-b border-[#111111]/10 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 shrink-0"
       >
         <div>
-          <span className="font-pixel text-xs uppercase tracking-[0.2em] text-[#6E6E6A]">
+          <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E6E6A]">
             Biography &amp; Creative Philosophy
           </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1">
-            About{" "}
-            <span className="font-pixel font-normal uppercase text-[#6E6E6A]">Yatin Thakur</span>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1.5 flex flex-wrap items-baseline gap-x-3.5">
+            <span>About</span>
+            <RoseText text="Yatin Thakur" className="text-[0.92em]" />
           </h2>
         </div>
-        <div className="flex flex-wrap items-center gap-3 font-pixel text-xs uppercase tracking-[0.16em] text-[#6E6E6A]">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
           <span>Verified Editor</span>
           <span>·</span>
           <span>Chandigarh</span>
@@ -41,9 +42,7 @@ export default function AboutView() {
           className="lg:col-span-6 flex flex-col gap-5"
         >
           <p className="text-xl md:text-3xl font-normal tracking-[-0.02em] leading-[1.25] text-[#111111]">
-            Transforming complex ideas into{" "}
-            <span className="font-pixel uppercase text-[#6E6E6A]">intuitive, rhythmic</span> visual
-            experiences.
+            Transforming complex ideas into intuitive, rhythmic visual experiences.
           </p>
 
           <p className="text-sm md:text-[15px] leading-relaxed text-[#4A4A47] max-w-xl">
@@ -54,7 +53,7 @@ export default function AboutView() {
 
           {/* Skills & Expertise */}
           <div className="pt-4 border-t border-[#111111]/10">
-            <span className="block font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A] mb-3">
+            <span className="block text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A] mb-3">
               Skills &amp; Expertise
             </span>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -64,7 +63,7 @@ export default function AboutView() {
                   className="border border-[#111111]/12 rounded-lg px-3.5 py-2.5 flex items-center justify-between bg-white/40"
                 >
                   <span className="text-xs font-medium text-[#111111]">{skill}</span>
-                  <span className="font-pixel text-[11px] text-[#6E6E6A]">0{idx + 1}</span>
+                  <span className="font-mono text-[10px] text-[#6E6E6A]">0{idx + 1}</span>
                 </div>
               ))}
             </div>
@@ -78,7 +77,7 @@ export default function AboutView() {
           transition={{ duration: 0.5, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
           className="lg:col-span-6 flex flex-col gap-3.5"
         >
-          <span className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+          <span className="text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
             Beyond Pixels — Creative Disciplines
           </span>
 
@@ -89,7 +88,7 @@ export default function AboutView() {
                 className="py-4 md:py-5 flex items-start justify-between gap-6 group"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="font-pixel text-xs text-[#6E6E6A]">
+                  <span className="font-mono text-xs text-[#6E6E6A]">
                     {DISCIPLINE_TAGS[idx]}
                   </span>
                   <div>

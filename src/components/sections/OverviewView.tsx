@@ -3,6 +3,7 @@ import { Check, Copy, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
 import { BEYOND_PIXELS, SKILLS, VIDEOS } from "../../data/portfolio";
 import type { PortfolioView } from "../layout/Header";
+import RoseText from "../ui/RoseText";
 import CrtMonitor from "./CrtMonitor";
 
 interface OverviewViewProps {
@@ -42,8 +43,8 @@ export default function OverviewView({
           animate="animate"
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="flex items-center gap-2 mb-2.5">
-            <span className="inline-flex items-center gap-1.5 font-pixel text-xs uppercase tracking-[0.16em] text-[#111111]">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] font-medium text-[#111111]">
               <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 fill-current">
                 <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z" />
               </svg>
@@ -51,14 +52,19 @@ export default function OverviewView({
             </span>
           </div>
 
-          <h1 className="text-[clamp(2.5rem,4.6vw,4.5rem)] font-semibold tracking-[-0.04em] leading-[0.94] text-[#111111]">
-            Yatin Thakur
-            <span className="block font-pixel font-normal uppercase text-[clamp(1.35rem,2.3vw,2.15rem)] text-[#6E6E6A] mt-2 tracking-[0.04em]">
-              Visual &amp; Motion Designer
-            </span>
+          <h1 className="leading-none pt-1">
+            <RoseText
+              text="Yatin Thakur"
+              className="text-[clamp(2.25rem,4vw,3.9rem)]"
+              letterGap="-0.025em"
+              wordGap="0.34em"
+            />
           </h1>
+          <p className="mt-2.5 text-sm md:text-base font-medium tracking-tight text-[#6E6E6A]">
+            Visual &amp; Motion Designer
+          </p>
 
-          <p className="mt-3 text-xs md:text-[13.5px] leading-relaxed text-[#4A4A47] max-w-xl">
+          <p className="mt-2.5 text-xs md:text-[13.5px] leading-relaxed text-[#4A4A47] max-w-xl">
             Currently based in Chandigarh, with roots in Himachal Pradesh. 3–4 years of experience
             creating captivating graphic designs and videos—blending strong visual aesthetics with
             user-centric design principles to transform complex ideas into intuitive digital
@@ -75,7 +81,7 @@ export default function OverviewView({
           className="border-t border-[#111111]/10 pt-3"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+            <span className="text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
               Selected Works
             </span>
             <button
@@ -100,7 +106,7 @@ export default function OverviewView({
                 >
                   <div className="flex items-baseline gap-3 min-w-0">
                     <span
-                      className={`font-pixel text-xs transition-colors ${
+                      className={`font-mono text-[11px] transition-colors ${
                         isSelected ? "text-[#111111] font-semibold" : "text-[#6E6E6A]"
                       }`}
                     >
@@ -121,7 +127,7 @@ export default function OverviewView({
                     <span className="hidden sm:inline-block text-[11px] text-[#6E6E6A]">
                       {video.category}
                     </span>
-                    <span className="font-pixel text-xs text-[#6E6E6A]">{video.year}</span>
+                    <span className="font-mono text-[11px] text-[#6E6E6A]">{video.year}</span>
                     <span
                       className={`w-1.5 h-1.5 rounded-full transition-opacity ${
                         isSelected
@@ -157,7 +163,7 @@ export default function OverviewView({
 
           <div className="pt-2 border-t border-[#111111]/10 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#6E6E6A]">
                 Ready to collaborate?
               </p>
               <p className="text-xs md:text-sm font-medium text-[#111111]">
@@ -203,10 +209,10 @@ export default function OverviewView({
           className="flex flex-col gap-2 min-h-0"
         >
           <div className="flex items-center justify-between">
-            <span className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+            <span className="text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
               Artist&apos;s Pick — Studio CRT
             </span>
-            <span className="font-pixel text-[11px] uppercase tracking-[0.16em] text-[#6E6E6A]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#6E6E6A]">
               Broadcast Deck
             </span>
           </div>
@@ -225,7 +231,7 @@ export default function OverviewView({
           className="border-t border-[#111111]/10 pt-3"
         >
           <div className="flex items-center justify-between mb-2.5">
-            <span className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+            <span className="text-[10px] uppercase tracking-[0.22em] font-medium text-[#6E6E6A]">
               Beyond Pixels
             </span>
             <button
@@ -245,9 +251,7 @@ export default function OverviewView({
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="text-xs font-semibold text-[#111111]">{item.title}</span>
-                  <span className="font-pixel text-[11px] text-[#6E6E6A]">
-                    {BEYOND_TAGS[idx]}
-                  </span>
+                  <span className="font-mono text-[10px] text-[#6E6E6A]">{BEYOND_TAGS[idx]}</span>
                 </div>
                 <p className="text-[11px] leading-relaxed text-[#6E6E6A]">{item.description}</p>
               </div>

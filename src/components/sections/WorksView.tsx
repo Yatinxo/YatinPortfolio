@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { VIDEOS } from "../../data/portfolio";
+import RoseText from "../ui/RoseText";
 import CrtMonitor from "./CrtMonitor";
 
 interface WorksViewProps {
@@ -18,12 +19,12 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
         className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#111111]/10 pb-4 shrink-0"
       >
         <div>
-          <span className="font-pixel text-xs uppercase tracking-[0.2em] text-[#6E6E6A]">
+          <span className="text-[10px] uppercase tracking-[0.24em] text-[#6E6E6A]">
             Archive &amp; Selected Works
           </span>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1">
-            Motion &amp; Visual{" "}
-            <span className="font-pixel font-normal uppercase text-[#6E6E6A]">Direction</span>
+          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-[#111111] mt-1.5 flex flex-wrap items-baseline gap-x-3">
+            <span>Motion &amp; Visual</span>
+            <RoseText text="Direction" className="text-[0.95em]" />
           </h2>
         </div>
         <p className="text-xs text-[#6E6E6A] max-w-xs leading-relaxed">
@@ -64,7 +65,7 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
                     playsInline
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                   />
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FAFAF8]/90 text-[#111111] font-pixel text-[11px] tracking-widest">
+                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FAFAF8]/90 text-[#111111] font-mono text-[10px] tracking-widest">
                     {video.index}
                   </div>
                   {isActive && (
@@ -78,7 +79,7 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
                   <h3 className="text-lg md:text-xl font-semibold tracking-tight text-[#111111] group-hover:translate-x-0.5 transition-transform">
                     {video.title}
                   </h3>
-                  <span className="font-pixel text-xs text-[#6E6E6A] shrink-0">{video.year}</span>
+                  <span className="font-mono text-xs text-[#6E6E6A] shrink-0">{video.year}</span>
                 </div>
                 <p className="text-[11px] uppercase tracking-[0.16em] text-[#6E6E6A] mt-0.5">
                   {video.category}
@@ -99,10 +100,10 @@ export default function WorksView({ channel, onChannelChange }: WorksViewProps) 
           className="lg:col-span-5 flex flex-col gap-2.5"
         >
           <div className="flex items-center justify-between">
-            <span className="font-pixel text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A]">
+            <span className="text-[10px] uppercase tracking-[0.22em] text-[#6E6E6A]">
               Live Playback
             </span>
-            <span className="font-pixel text-[11px] uppercase tracking-[0.16em] text-[#111111]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#111111]">
               Studio CRT
             </span>
           </div>
