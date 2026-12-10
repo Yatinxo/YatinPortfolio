@@ -10,6 +10,7 @@ interface OverviewViewProps {
   channel: number;
   onChannelChange: (nextChannel: number) => void;
   onSelectView: (view: PortfolioView) => void;
+  onOpenRoseStory: () => void;
 }
 
 const fadeUp = {
@@ -23,6 +24,7 @@ export default function OverviewView({
   channel,
   onChannelChange,
   onSelectView,
+  onOpenRoseStory,
 }: OverviewViewProps) {
   const [copied, setCopied] = useState(false);
 
@@ -33,7 +35,7 @@ export default function OverviewView({
   };
 
   return (
-    <div className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-0 flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-0 pb-10 lg:pb-0">
+    <div className="max-w-[1440px] mx-auto w-full lg:h-full px-5 md:px-10 py-6 lg:py-0 flex flex-col lg:grid lg:grid-cols-12 gap-7 lg:gap-0 pb-10 lg:pb-0">
       {/* LEFT COLUMN (Desktop): Introduction, Selected Work & Direct Contact */}
       <div className="contents lg:col-span-5 lg:flex lg:flex-col lg:justify-between lg:py-8 lg:pr-10 lg:border-r lg:border-[#111111]/8 lg:gap-5 lg:min-h-0">
         {/* 1. Intro Block */}
@@ -62,7 +64,7 @@ export default function OverviewView({
           </p>
         </motion.div>
 
-        {/* 2. Selected Work List (Synced with CRT Monitor) */}
+        {/* 2. Selected Work List (Synced with Monitor) */}
         <motion.div
           variants={fadeUp}
           initial="initial"
@@ -127,13 +129,13 @@ export default function OverviewView({
           </div>
         </motion.div>
 
-        {/* 3. Direct Contact */}
+        {/* 3. Direct Contact (Order 5 on Mobile below Rose Font link, Order 3 on Desktop) */}
         <motion.div
           variants={fadeUp}
           initial="initial"
           animate="animate"
           transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
-          className="order-4 lg:order-3 flex flex-col gap-4"
+          className="order-5 lg:order-3 flex flex-col gap-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-[14px] text-[#3A3A37]">Have a project in mind? Say hello.</p>
@@ -194,16 +196,42 @@ export default function OverviewView({
         </motion.div>
       </div>
 
-      {/* RIGHT COLUMN (Desktop): Generous Studio CRT Preview */}
-      <div className="contents lg:col-span-7 lg:flex lg:flex-col lg:justify-center lg:py-8 lg:pl-12 lg:min-h-0">
+      {/* RIGHT COLUMN (Desktop): Monitor Stage & Rose Font Story Trigger */}
+      <div className="contents lg:col-span-7 lg:flex lg:flex-col lg:justify-between lg:py-8 lg:pl-12 lg:gap-5 lg:min-h-0">
+        {/* Studio Monitor (Centered cleanly in top space) */}
         <motion.div
           variants={fadeUp}
           initial="initial"
           animate="animate"
           transition={{ duration: 0.55, delay: 0.06, ease: EASE }}
-          className="order-2 lg:order-1 w-full max-w-[680px] mx-auto"
+          className="order-2 lg:order-1 w-full max-w-[650px] mx-auto lg:my-auto"
         >
-          <CrtMonitor channel={channel} onChannelChange={onChannelChange} />
+          <CrtMonitor channel={channel} onChannelChange={onChannelChange} compact />
+        </motion.div>
+
+        {/* Rose Font Story Link — balances the bottom edge of the Right Column */}
+        <motion.div
+          variants={fadeUp}
+          initial="initial"
+          animate="animate"
+          transition={{ duration: 0.5, delay: 0.14, ease: EASE }}
+          className="order-4 lg:order-2 w-full max-w-[650px] mx-auto border-t border-[#111111]/10 pt-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div className="flex items-baseline gap-3">
+            <RoseText text="Rose Font" className="text-[1.1rem] md:text-[1.2rem]" />
+            <span className="text-xs text-[#6E6E6A]">
+              Hand-made from real rose petals
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenRoseStory}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#111111]/18 text-xs font-medium text-[#111111] hover:border-[#111111] hover:bg-[#111111] hover:text-[#FAFAF8] transition-colors"
+          >
+            <span>Read story &amp; letters</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
         </motion.div>
       </div>
     </div>

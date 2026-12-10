@@ -45,7 +45,7 @@ export default function RoseFontView({ onBack }: RoseFontViewProps) {
             className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-[#6E6E6A] hover:text-[#111111] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Back to Work
+            Back to Home
           </button>
           <h2 className="leading-none mt-1">
             <RoseText text="Rose Font" className="text-[2rem] sm:text-4xl md:text-5xl" />

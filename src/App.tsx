@@ -8,11 +8,12 @@ import OverviewView from "./components/sections/OverviewView";
 import WorksView from "./components/sections/WorksView";
 import AboutView from "./components/sections/AboutView";
 import ContactView from "./components/sections/ContactView";
+import RoseFontView from "./components/sections/RoseFontView";
 
 export function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [activeView, setActiveView] = useState<PortfolioView>("overview");
-  const [workSubpage, setWorkSubpage] = useState<"videos" | "rose-font">("videos");
+  const [showRoseStory, setShowRoseStory] = useState(false);
   const [channel, setChannel] = useState(0);
   const mainRef = useRef<HTMLElement>(null);
 
@@ -21,21 +22,26 @@ export function App() {
   }, []);
 
   const handleSelectView = useCallback((view: PortfolioView) => {
-    if (view === "works") {
-      setWorkSubpage("videos");
-    }
+    setShowRoseStory(false);
     setActiveView(view);
     mainRef.current?.scrollTo({ top: 0 });
   }, []);
 
-  const handleWorkSubpageChange = useCallback((next: "videos" | "rose-font") => {
-    setWorkSubpage(next);
+  const handleOpenRoseStory = useCallback(() => {
+    setShowRoseStory(true);
+    mainRef.current?.scrollTo({ top: 0 });
+  }, []);
+
+  const handleCloseRoseStory = useCallback(() => {
+    setShowRoseStory(false);
     mainRef.current?.scrollTo({ top: 0 });
   }, []);
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
-  }, [activeView]);
+  }, [activeView, showRoseStory]);
+
+  const viewKey = showRoseStory ? "rose-story" : activeView;
 
   return (
     <div className="h-dvh w-screen overflow-hidden bg-[#FAFAF8] text-[#111111] flex flex-col">
@@ -50,25 +56,30 @@ export function App() {
       <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto lg:overflow-hidden relative">
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeView}
+            key={viewKey}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="min-h-full lg:h-full w-full"
           >
-            {activeView === "overview" && (
-              <OverviewView
-                channel={channel}
-                onChannelChange={setChannel}
-                onSelectView={handleSelectView}
-              />
+            {showRoseStory ? (
+              <RoseFontView onBack={handleCloseRoseStory} />
+            ) : (
+              <>
+                {activeView === "overview" && (
+                  <OverviewView
+                    channel={channel}
+                    onChannelChange={setChannel}
+                    onSelectView={handleSelectView}
+                    onOpenRoseStory={handleOpenRoseStory}
+                  />
+                )}
+                {activeView === "works" && <WorksView />}
+                {activeView === "about" && <AboutView />}
+                {activeView === "contact" && <ContactView />}
+              </>
             )}
-            {activeView === "works" && (
-              <WorksView subpage={workSubpage} onSubpageChange={handleWorkSubpageChange} />
-            )}
-            {activeView === "about" && <AboutView />}
-            {activeView === "contact" && <ContactView />}
           </motion.div>
         </AnimatePresence>
       </main>
